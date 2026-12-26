@@ -1,1 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omar Wagih | Video Editor</title>
+<meta name="description" content="Portfolio of Omar Wagih, a video editor in Cairo making short-form and long-form videos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --paper: #E9ECF0;
+  --panel: #FFFFFF;
+  --ink: #16181D;
+  --muted: #5A606B;
+  --line: #C9CED6;
+  --orange: #FF5B1F;
+  --orange-ink: #16181D;
+  --red: #D6213A;
+  --frame: #0D0E11;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12141A;
+    --panel: #1B1E26;
+    --ink: #F1F2F4;
+    --muted: #A2A8B3;
+    --line: #2E323D;
+    --frame: #000000;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12141A;
+  --panel: #1B1E26;
+  --ink: #F1F2F4;
+  --muted: #A2A8B3;
+  --line: #2E323D;
+  --frame: #000000;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-weight: 600; }
+.bar nav { display: flex; gap: 1.4rem; }
+.bar a { text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.bar a:hover { border-bottom-color: var(--orange); }
+
+/* hero */
+.hero { padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(2.5rem, 7vw, 5rem); }
+.hero h1 {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: clamp(3.4rem, 15vw, 10.5rem);
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.hero h1 span {
+  display: table;
+  background: var(--orange);
+  color: var(--orange-ink);
+  padding: .02em .12em .06em;
+  margin-bottom: .06em;
+}
+.hero h1 span:nth-child(2) { margin-left: clamp(1rem, 6vw, 5rem); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.avatar { flex: none; width: clamp(150px, 24vw, 300px); aspect-ratio: 1; height: auto; border-radius: 50%; object-fit: cover; border: 5px solid var(--orange); background: var(--panel); }
+@media (max-width: 700px) { .hero-top { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; } .avatar { width: 150px; } }
+.hero p { max-width: 36rem; margin: 2rem 0 0; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: .85rem 1.3rem; border: 2px solid var(--ink); border-radius: 4px;
+}
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--orange); border-color: var(--orange); color: var(--orange-ink); }
+
+/* sections */
+section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-top: 2px solid var(--ink); }
+h2 { margin: 0 0 .4rem; font-weight: 800; font-stretch: 112%; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -.01em; }
+.lede { margin: 0 0 2rem; color: var(--muted); max-width: 38rem; }
+h3 { margin: 2.5rem 0 1rem; font-weight: 700; font-size: 1.25rem; }
+.group-note { margin: -.6rem 0 1.1rem; color: var(--muted); font-size: .98rem; }
+
+/* video grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.1rem; align-items: start; }
+.clip { margin: 0; }
+.clip.wide { grid-column: span 2; }
+.clip .frame { background: var(--frame); border-radius: 6px; overflow: hidden; }
+.clip.tall .frame { aspect-ratio: 9 / 16; }
+.clip.wide .frame { aspect-ratio: 16 / 9; }
+.clip .frame { position: relative; }
+.clip .new { position: absolute; top: .6rem; left: .6rem; z-index: 2; pointer-events: none; background: var(--orange); color: #16181D; font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 3px; }
+.clip.square .frame { aspect-ratio: 1 / 1; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--frame); }
+.clip figcaption { display: flex; justify-content: space-between; gap: .75rem; padding-top: .6rem; font-weight: 600; }
+.clip figcaption span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 520px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .clip figcaption { flex-direction: column; gap: 0; font-size: .95rem; }
+}
+
+/* about */
+.about { display: grid; gap: 2.5rem; grid-template-columns: 1.3fr 1fr; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+.about p { margin: 0 0 1rem; max-width: 36rem; }
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.skills li { background: var(--panel); border: 1px solid var(--line); padding: .45rem .8rem; border-radius: 4px; font-weight: 600; }
+.job { margin-top: 2rem; padding-left: 1rem; border-left: 4px solid var(--orange); }
+.job strong { display: block; font-size: 1.15rem; }
+.job small { color: var(--muted); font-size: .95rem; }
+.job ul { margin: .7rem 0 0; padding-left: 1.1rem; }
+.job li { margin-bottom: .25rem; }
+
+/* cv */
+.cv { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 520px) 1fr; align-items: start; }
+@media (max-width: 760px) { .cv { grid-template-columns: 1fr; } }
+.cv img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.cv .actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* contact */
+.contact a.mail {
+  display: inline-block; font-weight: 800; font-stretch: 112%;
+  font-size: clamp(1.3rem, 5.2vw, 2.6rem); overflow-wrap: anywhere;
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: .12em; text-underline-offset: .15em;
+}
+.contact p { margin: .8rem 0 0; color: var(--muted); }
+.contact a.tel { color: var(--ink); font-weight: 800; font-size: 1.35rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+.contact-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr; align-items: center; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } .person { order: -1; } }
+.person { text-align: center; }
+.person img { display: block; width: min(260px, 70%); aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 4px solid var(--orange); background: var(--panel); }
+.person a { font-weight: 800; font-size: 1.35rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+.person a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: .1em; }
+footer a { overflow-wrap: anywhere; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <strong>Omar Wagih</strong>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-top">
+        <h1><span>Omar</span><span>Wagih</span></h1>
+        <img class="avatar" src="omar.jpg" alt="Omar Wagih standing next to a bicycle on a street at night" width="640" height="640">
+      </div>
+      <p>Video editor in Cairo. I edit Reels, Shorts and TikToks, long YouTube videos, and add motion graphics in After Effects.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">Watch my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="work">
+      <h2>Work</h2>
+      <p class="lede">Fourteen edits. Tap a video to play it with sound.</p>
+
+      <h3>Talking-head videos</h3>
+      <div class="grid">
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/learn-1.jpg" src="videos/learn-1.mp4" aria-label="Learn 1"></video></div><figcaption>Learn 1<span>1:15</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/learn-2.jpg" src="videos/learn-2.mp4" aria-label="Learn 2"></video></div><figcaption>Learn 2<span>1:02</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/explanation-1.jpg" src="videos/explanation-1.mp4" aria-label="Explanation"></video></div><figcaption>Explanation<span>0:29</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/explanation-2.jpg" src="videos/explanation-2.mp4" aria-label="Explanation level 2"></video></div><figcaption>Explanation level 2<span>0:19</span></figcaption></figure>
+      </div>
+
+      <h3>Motion graphics and animation</h3>
+      <div class="grid">
+        <figure class="clip wide"><div class="frame"><video controls playsinline preload="none" poster="posters/animation-wide.jpg" src="videos/animation-wide.mp4" aria-label="Animation, widescreen"></video></div><figcaption>Animation, widescreen<span>0:20</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/animation-vertical.jpg" src="videos/animation-vertical.mp4" aria-label="Animation, vertical"></video></div><figcaption>Animation, vertical<span>0:35</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/before-after.jpg" src="videos/before-after.mp4" aria-label="Before and after"></video></div><figcaption>Before and after<span>1:01</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/marketing-strategy.jpg" src="videos/marketing-strategy.mp4" aria-label="Marketing Strategy"></video></div><figcaption>Marketing Strategy<span>0:44</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/animation-ideas.jpg" src="videos/animation-ideas.mp4" aria-label="Animation, ideas"></video></div><figcaption>Animation, ideas<span>0:23</span></figcaption></figure>
+        <figure class="clip square"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/animation-post.jpg" src="videos/animation-post.mp4" aria-label="Animated Instagram post"></video></div><figcaption>Animated Instagram post<span>0:28</span></figcaption></figure>
+      </div>
+
+      <h3>Car showroom videos</h3>
+      <div class="grid">
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-1.jpg" src="videos/showroom-1.mp4" aria-label="Showroom video 1"></video></div><figcaption>Showroom video 1<span>0:46</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-2.jpg" src="videos/showroom-2.mp4" aria-label="Showroom video 2"></video></div><figcaption>Showroom video 2<span>1:25</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-3.jpg" src="videos/showroom-3.mp4" aria-label="Showroom video 3"></video></div><figcaption>Showroom video 3<span>1:56</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-4.jpg" src="videos/showroom-4.mp4" aria-label="Showroom video 4"></video></div><figcaption>Showroom video 4<span>1:58</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>I have 7+ months of experience editing short-form videos for social media and long-form YouTube videos.</p>
+          <p>I work in Adobe Premiere Pro and Adobe After Effects, and I'm learning Blender for 3D. I'm moving from beginner toward mid-level by editing every week and finishing real projects.</p>
+          <div class="job">
+            <strong>Freelance video editor</strong>
+            <small>2025 to now</small>
+            <ul>
+              <li>Edit Reels, Shorts and TikToks</li>
+              <li>Edit long-form YouTube videos</li>
+              <li>Assemble and cut in Premiere Pro</li>
+              <li>Make motion graphics and effects in After Effects</li>
+              <li>Basic 3D work in Blender</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Skills</h3>
+          <ul class="skills">
+            <li>Adobe Premiere Pro</li>
+            <li>Adobe After Effects</li>
+            <li>Blender (beginner)</li>
+            <li>Reels and Shorts editing</li>
+            <li>Long-form editing</li>
+            <li>Creative editing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <h2>CV</h2>
+      <div class="cv">
+        <img src="cv.jpg" alt="Omar Wagih's CV: professional summary, skills and freelance video editing experience" width="904" height="1280" loading="lazy">
+        <div class="actions">
+          <a class="btn solid" href="cv.jpg" target="_blank" rel="noopener">Open full size</a>
+          <a class="btn" href="cv.jpg" download="Omar-Wagih-CV.jpg">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p style="margin:0 0 1.2rem">Have a video to edit? Send me a message.</p>
+      <a class="mail" href="mailto:owagih564@gmail.com">owagih564@gmail.com</a>
+      <p><a class="tel" href="tel:+201020243662">+20 10 20243662</a></p>
+      <p>Cairo, Egypt. Also on <a href="https://www.linkedin.com/in/omar-wagih-3b4a953ba" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer>Website by Moustafa Ali, <a href="tel:+201015188794">01015188794</a>, <a href="mailto:mostafakamel1003@gmail.com">mostafakamel1003@gmail.com</a></footer>
+</div>
+
+<script>
+(function () {
+  var vids = document.querySelectorAll('.clip video');
+  vids.forEach(function (v) {
+    v.addEventListener('play', function () {
+      vids.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
