@@ -265,29 +265,18 @@ footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; borde
 
   <footer>Website by Moustafa Ali, <a href="tel:+201015188794">01015188794</a>, <a href="mailto:mostafakamel1003@gmail.com">mostafakamel1003@gmail.com</a></footer>
 </div>
-
 <script>
 document.querySelectorAll('.clip video').forEach(function (v) {
   var id = v.getAttribute('src').match(/\/d\/([^/]+)/)[1];
-  var title = v.getAttribute('aria-label');
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.setAttribute('aria-label', 'Play ' + title);
-  btn.style.cssText = 'width:100%;height:100%;padding:0;border:0;cursor:pointer;color:#fff;font-size:3rem;text-shadow:0 0 8px #000;background:#000 url("' + v.getAttribute('poster') + '") center/contain no-repeat';
-  btn.textContent = '▶';
-  btn.onclick = function () {
-    // يقفل أي فيديو تاني شغال
-    document.querySelectorAll('.clip iframe').forEach(function (f) { f.replaceWith(f.btn); });
-    var f = document.createElement('iframe');
-    f.src = 'https://drive.google.com/file/d/' + id + '/preview';
-    f.title = title;
-    f.allow = 'autoplay; fullscreen';
-    f.allowFullscreen = true;
-    f.style.cssText = 'width:100%;height:100%;border:0';
-    f.btn = btn;
-    btn.replaceWith(f);
-  };
-  v.replaceWith(btn);
+  var f = document.createElement('iframe');
+  f.loading = 'lazy';
+  f.src = 'https://drive.google.com/file/d/' + id + '/preview';
+  f.title = v.getAttribute('aria-label');
+  f.allow = 'autoplay; fullscreen';
+  f.allowFullscreen = true;
+  f.style.cssText = 'display:block;width:100%;height:100%;border:0';
+  v.removeAttribute('poster');
+  v.replaceWith(f);
 });
 </script>
 </body>
