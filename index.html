@@ -111,7 +111,7 @@ h3 { margin: 2.5rem 0 1rem; font-weight: 700; font-size: 1.25rem; }
 .clip .frame { position: relative; }
 .clip .new { position: absolute; top: .6rem; left: .6rem; z-index: 2; pointer-events: none; background: var(--orange); color: #16181D; font-weight: 800; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 3px; }
 .clip.square .frame { aspect-ratio: 1 / 1; }
-.clip iframe { display: block; width: 100%; height: 100%; border: 0; }
+.clip video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--frame); }
 .clip figcaption { display: flex; justify-content: space-between; gap: .75rem; padding-top: .6rem; font-weight: 600; }
 .clip figcaption span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 520px) {
@@ -180,36 +180,36 @@ footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; borde
       </div>
     </div>
 
-   <section id="work">
-  <h2>Work</h2>
-  <p class="lede">Fourteen edits. Tap a video to play it with sound.</p>
+    <section id="work">
+      <h2>Work</h2>
+      <p class="lede">Fourteen edits. Tap a video to play it with sound.</p>
 
-  <h3>Talking-head videos</h3>
-  <div class="grid">
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/17VcIbBTOOd9XB-uIoREnPh_7xVcHxPfP/preview" title="Learn 1" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Learn 1<span>1:15</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1q-Rddv5K7GRlm52LonBZq5Coaq703aw7/preview" title="Learn 2" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Learn 2<span>1:02</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/16ENFF-begsk6ByX5FXcfnUagdrAXgV6x/preview" title="Explanation" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Explanation<span>0:29</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/17qTWk53UUfbLFscFkPPBIckpzLm9Ie-O/preview" title="Explanation level 2" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Explanation level 2<span>0:19</span></figcaption></figure>
-  </div>
+      <h3>Talking-head videos</h3>
+      <div class="grid">
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/learn-1.jpg" src="videos/learn-1.mp4" aria-label="Learn 1"></video></div><figcaption>Learn 1<span>1:15</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/learn-2.jpg" src="videos/learn-2.mp4" aria-label="Learn 2"></video></div><figcaption>Learn 2<span>1:02</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/explanation-1.jpg" src="videos/explanation-1.mp4" aria-label="Explanation"></video></div><figcaption>Explanation<span>0:29</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/explanation-2.jpg" src="videos/explanation-2.mp4" aria-label="Explanation level 2"></video></div><figcaption>Explanation level 2<span>0:19</span></figcaption></figure>
+      </div>
 
-  <h3>Motion graphics and animation</h3>
-  <div class="grid">
-    <figure class="clip wide"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1hB6Zk2iANXmgnXB-sVYKF2UmOmimm3R7/preview" title="Animation, widescreen" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Animation, widescreen<span>0:20</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1Sun1J8p5NNqLPdkH5MP3OfF7ZyZfGDuW/preview" title="Animation, vertical" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Animation, vertical<span>0:35</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1AOVi36iQ7jRv4oM6fHPnE-9QyAvJ_Lj_/preview" title="Before and after" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Before and after<span>1:01</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1q9HC41nejJD8UH1_qZWR5E2cYhYFigiR/preview" title="Marketing Strategy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Marketing Strategy<span>0:44</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1hLWv33ulhZxjNRJ0yW-YPvROV1ci4sRK/preview" title="Animation, ideas" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Animation, ideas<span>0:23</span></figcaption></figure>
-    <figure class="clip square"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1HIWZfzBLv7cHppfFBhjOCilBFHaF-Q3Z/preview" title="Animated Instagram post" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Animated Instagram post<span>0:28</span></figcaption></figure>
-  </div>
+      <h3>Motion graphics and animation</h3>
+      <div class="grid">
+        <figure class="clip wide"><div class="frame"><video controls playsinline preload="none" poster="posters/animation-wide.jpg" src="videos/animation-wide.mp4" aria-label="Animation, widescreen"></video></div><figcaption>Animation, widescreen<span>0:20</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/animation-vertical.jpg" src="videos/animation-vertical.mp4" aria-label="Animation, vertical"></video></div><figcaption>Animation, vertical<span>0:35</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><video controls playsinline preload="none" poster="posters/before-after.jpg" src="videos/before-after.mp4" aria-label="Before and after"></video></div><figcaption>Before and after<span>1:01</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/marketing-strategy.jpg" src="videos/marketing-strategy.mp4" aria-label="Marketing Strategy"></video></div><figcaption>Marketing Strategy<span>0:44</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/animation-ideas.jpg" src="videos/animation-ideas.mp4" aria-label="Animation, ideas"></video></div><figcaption>Animation, ideas<span>0:23</span></figcaption></figure>
+        <figure class="clip square"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/animation-post.jpg" src="videos/animation-post.mp4" aria-label="Animated Instagram post"></video></div><figcaption>Animated Instagram post<span>0:28</span></figcaption></figure>
+      </div>
 
-  <h3>Car showroom videos</h3>
-  <div class="grid">
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1U2GBFmU6J063w0EmxBYyeFttWAAsYpMh/preview" title="Showroom video 1" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Showroom video 1<span>0:46</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1QXuFDVLndkaIqMtTnKsPAPSZJCRkUzay/preview" title="Showroom video 2" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Showroom video 2<span>1:25</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1zp-OjjR2Jo8VcnTTrI8557wgMA_KBdZS/preview" title="Showroom video 3" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Showroom video 3<span>1:56</span></figcaption></figure>
-    <figure class="clip tall"><div class="frame"><span class="new">New</span><iframe loading="lazy" src="https://drive.google.com/file/d/1dAq_454FDXcl_fC6Jx_tHzzn-zEuZPwE/preview" title="Showroom video 4" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>Showroom video 4<span>1:58</span></figcaption></figure>
-  </div>
-</section>
+      <h3>Car showroom videos</h3>
+      <div class="grid">
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-1.jpg" src="videos/showroom-1.mp4" aria-label="Showroom video 1"></video></div><figcaption>Showroom video 1<span>0:46</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-2.jpg" src="videos/showroom-2.mp4" aria-label="Showroom video 2"></video></div><figcaption>Showroom video 2<span>1:25</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-3.jpg" src="videos/showroom-3.mp4" aria-label="Showroom video 3"></video></div><figcaption>Showroom video 3<span>1:56</span></figcaption></figure>
+        <figure class="clip tall"><div class="frame"><span class="new">New</span><video controls playsinline preload="none" poster="posters/showroom-4.jpg" src="videos/showroom-4.mp4" aria-label="Showroom video 4"></video></div><figcaption>Showroom video 4<span>1:58</span></figcaption></figure>
+      </div>
+    </section>
 
     <section id="about">
       <h2>About</h2>
@@ -266,5 +266,15 @@ footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; borde
   <footer>Website by Moustafa Ali, <a href="tel:+201015188794">01015188794</a>, <a href="mailto:mostafakamel1003@gmail.com">mostafakamel1003@gmail.com</a></footer>
 </div>
 
+<script>
+(function () {
+  var vids = document.querySelectorAll('.clip video');
+  vids.forEach(function (v) {
+    v.addEventListener('play', function () {
+      vids.forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
